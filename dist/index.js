@@ -9,14 +9,15 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.fixImports = fixImports;
 const ts_morph_1 = require("ts-morph");
-const fast_glob_1 = __importDefault(require("fast-glob"));
+const tinyglobby_1 = require("tinyglobby");
 const path_1 = __importDefault(require("path"));
 async function fixImports({ projectPath = process.cwd(), alias = "@", baseDir = "src", dryRun = false, } = {}) {
     const aliasWithSlash = alias.endsWith("/") ? alias : alias + "/";
-    const files = await (0, fast_glob_1.default)(["**/*.{ts,tsx,js,jsx,mjs,cjs}"], {
+    const files = await (0, tinyglobby_1.glob)(["**/*.{ts,tsx,js,jsx,mjs,cjs}"], {
         cwd: projectPath,
         ignore: ["node_modules", "dist"],
         absolute: true,
+        expandDirectories: false,
     });
     const project = new ts_morph_1.Project({
         tsConfigFilePath: path_1.default.join(projectPath, "tsconfig.json"),

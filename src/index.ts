@@ -4,7 +4,7 @@
  */
 
 import { Project } from "ts-morph";
-import fg from "fast-glob";
+import { glob } from "tinyglobby";
 import path from "path";
 
 interface FixImportsOptions {
@@ -21,10 +21,11 @@ export async function fixImports({
   dryRun = false,
 }: FixImportsOptions = {}) {
   const aliasWithSlash = alias.endsWith("/") ? alias : alias + "/";
-  const files = await fg(["**/*.{ts,tsx,js,jsx,mjs,cjs}"], {
+  const files = await glob(["**/*.{ts,tsx,js,jsx,mjs,cjs}"], {
     cwd: projectPath,
     ignore: ["node_modules", "dist"],
     absolute: true,
+    expandDirectories: false,
   });
 
   const project = new Project({
